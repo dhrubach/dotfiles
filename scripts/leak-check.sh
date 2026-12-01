@@ -15,6 +15,9 @@
 #   printf '#!/bin/sh\nexec "$(git rev-parse --show-toplevel)/scripts/leak-check.sh" --hook\n' > .git/hooks/pre-push
 set -uo pipefail
 
+# Always scan the repo this script belongs to, whatever the caller's working directory.
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 1
+
 blocklist=${LEAK_BLOCKLIST:-$HOME/.config/dotfiles/leak-blocklist.txt}
 if [ ! -f "$blocklist" ]; then
   echo "leak-check: blocklist not found at $blocklist; refusing to continue" >&2
