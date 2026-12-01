@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_atlassian_atlassian__getAccessibleAtlassianResources",
+      "mcp__plugin_atlassian_atlassian__searchJiraIssuesUsingJql",
+      "mcp__plugin_atlassian_atlassian__getVisibleJiraProjects",
+      "mcp__plugin_atlassian_atlassian__getConfluencePage",
+      "mcp__plugin_atlassian_atlassian__searchConfluenceUsingCql",
+      "mcp__plugin_atlassian_atlassian__getJiraIssue",
+      "mcp__plugin_Notion_notion__notion-search",
+      "mcp__plugin_Notion_notion__notion-fetch",
+      "mcp__plugin_Notion_notion__notion-query-data-sources",
+      "mcp__plugin_Notion_notion__notion-list-private-pages",
+      "mcp__azure__subscription_list",
+      "mcp__azure__group_resource_list",
+      "mcp__azure__group_list"
+    ]
+  },
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "node \"C:/Users/DhrubaChatterjee/.claude/statusline.js\""
+  },
+  "enabledPlugins": {
+    "atlassian@claude-plugins-official": true,
+    "notion@claude-plugins-official": true,
+    "agent-skills@addy-agent-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "addy-agent-skills": {
+      "source": {
+        "source": "directory",
+        "path": "C:\\Users\\DhrubaChatterjee\\source\\repos\\agent-skills"
+      }
+    }
+  },
+  "outputStyle": "Explanatory",
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "pluginConfigs": {
+    "agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md"
+      }
+    }
+  },
+  "autoUpdatesChannel": "latest",
+  "theme": "dark"
+}
