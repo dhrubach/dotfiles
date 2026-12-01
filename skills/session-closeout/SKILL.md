@@ -68,9 +68,27 @@ Closeout progress:
 
 The user's global agent instructions name the workbenches on this machine and
 what each one holds (for example, personal work in one repo and an employer's
-work in another). Pick the one that matches this session's content. If the
-chat ran inside a workbench, that is usually the one, but follow the routing
-rules when the content belongs elsewhere. If unsure, ask.
+work in another). Pick the one that matches this session's content. The
+folder the chat started in does not decide it. If the chat ran inside a
+workbench, that is usually the one, but follow the routing rules when the
+content belongs elsewhere.
+
+Ask the user before writing when any of these hold:
+
+- The content fits neither workbench clearly.
+- The session mixes personal and employer content. Propose a split: the
+  personal outcome goes to the personal workbench, and the employer detail
+  stays in the employer workbench. Never copy employer detail into the
+  personal one.
+- The target workbench differs from the one the chat started in. Name both
+  and confirm the move before writing.
+
+When the target workbench differs from the starting one:
+
+- Make sure you can write to it. In Claude Code, the target may sit outside
+  the working directories; ask the user to run `/add-dir <target path>`.
+- The target's own `AGENTS.md` did not load at startup. Read it now, before
+  writing, and follow its rules on content, identity and pushing.
 
 Before writing anything, read the workbench's `sessions/README.md`, its
 `AGENTS.md`, and any `.cursor/rules/` files it has. They own the folder
@@ -155,6 +173,13 @@ Do not copy raw chat transcripts unless the user explicitly asks.
 - Reusable prompts: `prompts/`, indexed in `prompts/README.md` if present.
 
 Create a folder only when its first file needs it.
+
+If the session ran in a different workbench from the target, find every
+file it created or changed in the starting repo: reports, specs, canvases,
+decisions, prompts and git-ignored files. Run `git status` there to list
+them. Move each one that belongs to the target into the matching target
+folder. List the moves in the step 10 report. Leave the starting repo with
+none of this session's files unless the user wants them kept there.
 
 ### 5. Update the catalog
 
@@ -252,4 +277,5 @@ applied.
 
 Commit and push only if the user asks. If they do, stage only this session's
 files and the related artifacts, never unrelated dirty paths, and follow the
-workbench's commit and branch rules.
+workbench's commit and branch rules. After a cross-workbench move, commit in
+each repo the move touched, with that repo's own identity and remote.
