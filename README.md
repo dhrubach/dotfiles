@@ -27,6 +27,7 @@ a separate private **overlay** repo that adds to this one and is deleted when th
 | [`session-startup`](skills/session-startup/) | Resumes a topic from a workbench repo: reads its session records, linked reports and tool notes, and checks the MCP servers the topic uses. |
 | [`session-closeout`](skills/session-closeout/) | Writes the session record into a workbench repo and validates it. Ships the shared session tools in `scripts/` (index, validator, local-file inventory). |
 | [`notion-cheatsheet-insert`](skills/notion-cheatsheet-insert/) | Adds rows to personal Notion cheat-sheet pages. Page IDs stay in a git-ignored `reference.local.md`. |
+| [`change-to-review`](skills/change-to-review/) | Takes a coding task from analysis to a self-reviewed local commit. It sorts the task by type, then runs the [agent-skills](https://github.com/addyosmani/agent-skills) workflows in order. Needs the agent-skills plugin. |
 
 A **workbench** is a repo with a `sessions/` folder and a `workbench.config.json` that tells the
 session tools its reference patterns, links and MCP probes.
@@ -60,7 +61,7 @@ Clone to `%USERPROFILE%\source\repos\dotfiles-personal`. Junctions and hardlinks
 3. **Skills.** Link each skill into both agents (PowerShell):
 
    ```powershell
-   foreach ($skill in 'session-startup','session-closeout','notion-cheatsheet-insert') {
+   foreach ($skill in 'session-startup','session-closeout','notion-cheatsheet-insert','change-to-review') {
      $target = "$env:USERPROFILE\source\repos\dotfiles-personal\skills\$skill"
      foreach ($dir in "$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.cursor\skills") {
        New-Item -ItemType Directory -Force $dir | Out-Null
